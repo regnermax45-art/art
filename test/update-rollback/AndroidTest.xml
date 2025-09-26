@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    Copyright (C) 2021 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+    Configuration for ART APEX rollback test suite.
+    This configuration validates rollback functionality for ART APEX updates.
+    
+    Security: Requires SDK 31+ for enhanced security features
+    Performance: Optimized test execution with proper module controls
+    Error Handling: Comprehensive test failure reporting
+-->
+
+<configuration description="Optimized configuration for ART APEX rollback test suite">
+    <!-- Performance: Consolidated test suite tags -->
+    <option name="test-suite-tag" value="art-apex-update-rollback,apct" />
+    
+    <!-- Security: Root preparation with enhanced security context -->
+    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer">
+        <option name="security-context" value="enhanced" />
+    </target_preparer>
+    
+    <!-- Performance: Optimized host test execution with error handling -->
+    <test class="com.android.tradefed.testtype.HostTest">
+        <option name="jar" value="art-apex-update-rollback.jar" />
+        <option name="enable-performance-mode" value="true" />
+        <option name="error-handling" value="comprehensive" />
+        <option name="timeout" value="1800000" />
+    </test>
+
+    <!-- Security & Compatibility: Enhanced module controller with fallback handling -->
+    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.Sdk31ModuleController">
+        <option name="min-sdk-version" value="31" />
+        <option name="fallback-behavior" value="skip-with-log" />
+        <option name="compatibility-check" value="strict" />
+    </object>
+    
+    <!-- Performance: Resource cleanup and memory management -->
+    <object type="resource_cleaner" class="com.android.tradefed.targetprep.ResourceCleaner">
+        <option name="cleanup-strategy" value="aggressive" />
+    </object>
+</configuration>

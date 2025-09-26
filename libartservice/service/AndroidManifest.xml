@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (C) 2022 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.server.art.tests"
+    coreApp="true">
+
+    <!-- 
+      Test application configuration for ART Service tests.
+      android:debuggable is required by ExtendedMockito testing framework.
+      android:extractNativeLibs="false" improves performance by preventing library extraction.
+      android:allowBackup="false" enhances security by preventing test data backup.
+    -->
+    <application 
+        android:label="ArtServiceTests"
+        android:debuggable="true"
+        android:extractNativeLibs="false"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false">
+        
+        <uses-library 
+            android:name="android.test.runner"
+            android:required="true" />
+    </application>
+
+    <!-- 
+      Instrumentation configuration for running ART Service unit tests.
+      android:targetPackage specifies the package under test.
+      android:functionalTest="true" indicates this is a functional test instrumentation.
+      android:handleProfiling="false" improves performance by disabling profiling.
+    -->
+    <instrumentation 
+        android:name="androidx.test.runner.AndroidJUnitRunner"
+        android:targetPackage="com.android.server.art.tests"
+        android:label="Tests for ART Services"
+        android:functionalTest="true"
+        android:handleProfiling="false" />
+</manifest>

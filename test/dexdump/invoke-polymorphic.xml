@@ -1,0 +1,35 @@
+<api>
+<package name=""
+>
+<class name="Main"
+ extends="java.lang.Object"
+ interface="false"
+ abstract="false"
+ static="false"
+ final="true"
+ visibility="public"
+>
+<constructor name="Main"
+ type="Main"
+ static="false"
+ final="false"
+ visibility="private"
+>
+</constructor>
+<method name="main"
+ return="void"
+ abstract="false"
+ native="false"
+ synchronized="false"
+ static="true"
+ final="true"
+ visibility="public"
+>
+<parameter name="args" type="java.lang.String[]">
+</parameter>
+<throws name="java.lang.SecurityException"/>
+<throws name="java.lang.IllegalArgumentException"/>
+</method>
+</class>
+</package>
+</api>
